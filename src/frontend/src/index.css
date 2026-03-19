@@ -1,0 +1,258 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Lato:wght@300;400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.96 0.02 10;
+    --foreground: 0.18 0.04 20;
+    --card: 0.99 0.01 10;
+    --card-foreground: 0.18 0.04 20;
+    --popover: 0.99 0.01 10;
+    --popover-foreground: 0.18 0.04 20;
+    --primary: 0.28 0.08 350;
+    --primary-foreground: 0.98 0.01 10;
+    --secondary: 0.92 0.03 10;
+    --secondary-foreground: 0.28 0.08 350;
+    --muted: 0.92 0.03 10;
+    --muted-foreground: 0.5 0.04 20;
+    --accent: 0.82 0.08 60;
+    --accent-foreground: 0.2 0.06 30;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.04 10;
+    --input: 0.88 0.04 10;
+    --ring: 0.6 0.12 350;
+    --gold: 0.75 0.1 70;
+    --gold-light: 0.88 0.08 70;
+    --plum: 0.28 0.09 350;
+    --plum-dark: 0.2 0.07 350;
+    --blush: 0.93 0.04 10;
+    --rose: 0.65 0.18 10;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Lato", sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-dancing {
+    font-family: "Dancing Script", cursive;
+  }
+  .font-playfair {
+    font-family: "Playfair Display", serif;
+  }
+  .font-lato {
+    font-family: "Lato", sans-serif;
+  }
+}
+
+/* Floating hearts animation */
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-60px) scale(1.1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes floatHeartSlow {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-40px) translateX(10px) scale(1.05);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translateY(-80px) translateX(-5px) scale(0.95);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-160px) translateX(5px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 10px #d4a017, 0 0 20px #d4a017, 0 0 30px #d4a017;
+  }
+  50% {
+    text-shadow: 0 0 20px #ff6b9d, 0 0 35px #ff6b9d, 0 0 50px #ff6b9d;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.3);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeart 4s ease-in-out infinite;
+}
+
+.animate-float-heart-slow {
+  animation: floatHeartSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.ashi-name {
+  background: linear-gradient(135deg, #d4a017, #ff6b9d, #d4a017);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite, pulseGlow 2.5s ease-in-out infinite;
+  font-weight: 800;
+}
+
+.gold-border-card {
+  border: 2px solid;
+  border-image: linear-gradient(135deg, #d4a017, #f5d78e, #c9a45a, #d4a017) 1;
+  box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.3), 0 8px 32px
+    rgba(74, 15, 30, 0.3), inset 0 0 0 1px rgba(212, 160, 23, 0.1);
+}
+
+.card-hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.5), 0 20px 60px
+    rgba(74, 15, 30, 0.5), inset 0 0 0 1px rgba(212, 160, 23, 0.2) !important;
+}
+
+.ornate-border {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ornate-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    #d4a017,
+    #f5d78e,
+    #c9a45a,
+    #a07020,
+    #d4a017
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hero-bg {
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    #4a1628 0%,
+    #2a0f1e 40%,
+    #1a0810 70%,
+    #0d0408 100%
+  );
+}
+
+.blush-bg {
+  background: linear-gradient(180deg, #f6d9de 0%, #f0c8d0 50%, #f6d9de 100%);
+}
+
+.page-fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.page-fade-in:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.page-fade-in:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.page-fade-in:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.page-fade-in:nth-child(4) {
+  animation-delay: 0.4s;
+}
